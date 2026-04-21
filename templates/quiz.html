@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Level {{ level }}</h2>
+
+    <!-- ✅ SAFE Progress Bar -->
+    <div class="progress">
+        <div class="progress-bar" style="width: {{ progress | default(0) }}%"></div>
+    </div>
+
+    <!-- Optional debug (remove later) -->
+    <p>{{ progress | default(0) }}% completed</p>
+
+    <h3>Question {{ qno }}</h3>
+    <p>{{ q.question }}</p>
+
+    <form action="/answer" method="POST">
+        {% for option in q.options %}
+            <label class="option">
+                <input type="radio" name="answer" value="{{ option }}" required>
+                {{ option }}
+            </label>
+        {% endfor %}
+
+        <br>
+        <button type="submit">Next</button>
+    </form>
+
+</div>
+
+</body>
+</html>
